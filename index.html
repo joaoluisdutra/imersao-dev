@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <title>Booker Prizes Shortlist Archive</title>
+</head>
+<body>
+    <!-- Container do Vídeo de Fundo -->
+    <div class="video-background">
+        <video autoplay muted loop playsinline id="background-video">
+            <source src="video/background-video.mp4" type="video/mp4">
+            Seu navegador não suporta vídeos em HTML5.
+        </video>
+    </div>
+    <header>
+        <select id="year-select"></select>
+    </header>
+    <main>
+        <div id="search-wrapper">
+            <div id="logo-container">
+                <img src="https://thebookerprizes.com/themes/custom/numiko/dist/img/svg/booker-prizes-logo.svg" alt="Booker Prize Logo" id="logo">
+            </div>
+            <div id="search-input-wrapper">
+                <input type="text" id="caixa-busca" placeholder="booker prizes shortlist archive: digite o ano, título ou autor"><button id="botao-busca">BUSCAR</button>
+            </div>
+        </div>
+        <section class="card-container"></section>
+    </main>
+
+    <!-- Estrutura do Modal/Pop-up -->
+    <div id="modal-overlay" class="hidden">
+        <div id="modal-content">
+            <button id="modal-close-btn">&times;</button>
+            <h2 id="modal-title"></h2>
+            <p id="modal-synopsis"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

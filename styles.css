@@ -1,0 +1,322 @@
+/* Reset e Configurações Globais */
+:root {
+    --primary-color: #000000; /* Preto */
+    --secondary-color: #f0f0f0; /* Cinza claro */
+    --background-color: #ffffff; /* Branco */
+    --text-color: #333333;
+    --white-color: #ffffff;
+    --gray-color: #cccccc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estilo para quando os resultados da busca estão ativos */
+body.results-active {
+    background-color: var(--primary-color); /* Fundo preto */
+    background-image: none;
+}
+body.results-active .video-background,
+body.results-active::before {
+    display: none;
+}
+
+/* Estilos do Vídeo de Fundo */
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2; /* Fica atrás de tudo */
+    overflow: hidden;
+}
+
+#background-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Garante que o vídeo cubra a tela sem distorcer */
+}
+
+/* Overlay para garantir a legibilidade do conteúdo */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Overlay escuro semi-transparente */
+    z-index: -1;
+}
+
+/* Conteúdo Principal */
+main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza horizontalmente */
+    justify-content: flex-end; /* Empurra o conteúdo para baixo */
+    padding-bottom: 10vh; /* Adiciona espaço da borda inferior */
+    width: 100%;
+}
+
+body.results-active main {
+    padding: 8rem; /* Margem aumentada em todos os lados na página de resultados */
+    justify-content: flex-start; /* Volta a alinhar no topo na página de resultados */
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem;
+    z-index: 100;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Container da Busca */
+#search-wrapper {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column; /* Organiza o logo e a busca em coluna */
+    align-items: center; /* Centraliza tudo horizontalmente */
+}
+
+#search-input-wrapper {
+    display: flex;
+    width: 100%;
+    gap: 0.5rem;
+}
+
+#caixa-busca {
+    flex-grow: 1; /* Faz o input ocupar o espaço disponível */
+    padding: 1rem;
+    font-size: 1.2rem;
+    border-radius: 0;
+    border: none;
+    border-bottom: 2px solid var(--white-color);
+    font-family: 'Poppins', sans-serif;
+    background-color: transparent; /* Garante fundo transparente */
+    color: var(--white-color); /* Cor do texto digitado */
+}
+
+#caixa-busca:focus {
+    outline: none;
+}
+
+#caixa-busca::placeholder {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#botao-busca {
+    background-color: transparent;
+    color: var(--white-color); /* Cor do texto alterada para branco */
+    border: none;
+    padding: 1.2rem 2rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+/* Container dos Cards */
+.card-container {
+    /* Os cards só serão exibidos em grid quando houver conteúdo */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Define que haverá 2 colunas */
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 2rem;
+}
+
+/* Garante que a mensagem "Nenhum resultado" seja legível no fundo preto */
+body.results-active .card-container > p {
+    color: var(--white-color);
+}
+
+.card {
+    background-color: var(--white-color);
+    border-radius: 8px;
+    border: 1px solid var(--secondary-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: row; /* Alinha a imagem e o conteúdo lado a lado */
+    overflow: hidden;
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out; /* Animação suave */
+}
+
+.card:hover {
+    transform: translateY(-8px); /* Eleva o card ao passar o mouse */
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2); /* Sombra mais pronunciada */
+}
+
+.card-cover {
+    width: 180px; /* Largura do card reduzida */
+    flex-shrink: 0; /* Impede que a imagem encolha */
+    object-fit: cover;
+}
+
+#logo-container {
+    text-align: center;
+    /* margin: auto; */
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+#logo {
+    height: 80px; /* Tamanho do logo reduzido */
+    width: auto;
+    margin-bottom: 2rem; /* Adiciona espaço abaixo do logo */
+}
+
+.card-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Faz o conteúdo de texto ocupar o espaço restante */
+}
+
+.card h2 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.1rem; /* Fonte do título reduzida */
+}
+
+.card p {
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    font-size: 0.9rem; /* Fonte do parágrafo reduzida */
+}
+
+.read-more-link {
+    display: block;
+    margin-top: 0.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 0.85rem; /* Fonte do link reduzida */
+}
+
+.card strong {
+    font-weight: 600;
+    color: #000;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Filtro de Ano (Dropdown) */
+#year-select {
+    background-color: transparent;
+    color: var(--white-color);
+    border: none; /* Remove todas as bordas */
+    padding: 0.5rem 0;
+    border-radius: 0;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 200; /* Peso da fonte alterado */
+    font-size: 1rem; /* Tamanho da fonte reduzido */
+    width: 300px; /* Largura reduzida em 1/4 */
+}
+
+body.results-active #year-select {
+    display: none; /* Esconde o dropdown na página de resultados */
+}
+
+/* Estilo das opções do dropdown */
+#year-select option {
+    background-color: #333; /* Fundo escuro para garantir legibilidade */
+    color: var(--white-color);
+}
+
+body.results-active #year-select option {
+    background-color: var(--white-color);
+    color: var(--primary-color);
+}
+
+/* Botão para voltar para Home no final dos resultados */
+.home-button-footer {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: none;
+    border-bottom: 2px solid var(--primary-color);
+    padding: 0.75rem 2rem;
+    border-radius: 0;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    margin-top: 6rem; /* Margem aumentada entre a lista e o botão */
+    align-self: center; /* Centraliza o botão no flex container (main) */
+}
+
+body.results-active .home-button-footer {
+    color: #333333; /* Cinza escuro */
+    border-bottom-color: #333333; /* Cinza escuro */
+}
+
+/* Estilos do Modal/Pop-up */
+#modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#modal-content {
+    background-color: var(--white-color);
+    padding: 2rem;
+    border-radius: 8px;
+    max-width: 700px;
+    width: 90%;
+    position: relative;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+#modal-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #888;
+}
+
+#modal-title {
+    margin-bottom: 1rem;
+}
+
+/* Animação de Fade-in para o Logo */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
